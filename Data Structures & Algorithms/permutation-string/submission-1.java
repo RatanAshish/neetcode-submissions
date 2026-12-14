@@ -1,0 +1,30 @@
+class Solution {
+    public boolean checkInclusion(String s1, String s2) {
+        int m= s1.length();
+        int n= s2.length();
+        if(m>n){
+            return false;
+        }
+        int[] s1Count= new int[26];
+        int[] window= new int[26];
+
+        for(int i=0; i<m; i++){
+            s1Count[s1.charAt(i)-'a']++;
+        }
+        int l=0;
+        int r=0;
+
+        while(r<n){
+            window[s2.charAt(r)-'a']++;
+            if(r-l+1>m){
+                window[s2.charAt(l)-'a']--;
+                l++;
+            }
+            if(Arrays.equals(s1Count,window)){
+                return true;
+            }
+            r++;
+        }
+        return false;
+    }
+}
